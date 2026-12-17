@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.vercel/
+*.mlmodel
+*.pkl
+.pytest_cache/
