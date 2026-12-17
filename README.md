@@ -4,6 +4,8 @@ A no-code machine learning workspace for exploring CSV datasets, training and co
 
 Developed by **ANV Abhijit**, Computer Science (Data Science). This upgrade replaces the original Streamlit prototype with a modular Flask application and a responsive HTML/CSS/JavaScript dashboard. No paid AI API, account, database or persistent server filesystem is required.
 
+**Live demo:** [ML Studio](https://low-code-ml-platform.vercel.app/)
+
 ## Features
 
 | Module | Techniques | Output |
@@ -34,7 +36,7 @@ Use Python 3.12; the dependency versions were tested together on this version.
 ```bash
 git clone https://github.com/CROWNxLUFFY/low-code-ml-platform.git
 cd low-code-ml-platform
-git checkout feature/ml-studio-upgrade
+git checkout main
 python -m venv .venv
 ```
 
@@ -55,16 +57,16 @@ Set it in your shell as `MODEL_SIGNING_KEY` (PowerShell: `$env:MODEL_SIGNING_KEY
 
 ## Deploy to Vercel
 
-The root `app.py` exports a Flask app; `public/` contains static assets. Import this repository into Vercel, choose the upgraded branch and Python 3.12 runtime (the repo includes `.python-version`). No custom frontend build is necessary.
+The root `app.py` exports a Flask app; `public/` contains static assets. The repository is already linked to Vercel and production is deployed from `main`. For a separate installation, import the repository and choose Python 3.12 runtime (the repo includes `.python-version`). No custom frontend build is necessary.
 
-Before enabling public access:
+Deployment and maintenance checklist:
 
 - Set a unique, securely generated `MODEL_SIGNING_KEY` (minimum 32 characters) in Vercel environment variables. Configure distinct preview and production keys. Signing is required on Vercel to export and import models.
 - Verify a preview deployment using all three sample datasets, including model export and prediction across requests.
 - Apply deployment-level request throttling and monitoring; the application has bounded requests and model complexity, but is not a distributed rate limiter. Free-tier and function-duration limits may apply.
 - Do not upload personal, confidential or regulated data to a public demo. No CSV/model data is stored by the application, but requests still transit and are processed by the hosting provider. A downloaded model may contain information about training categories and fitted parameters.
 
-Hosting is not configured automatically by this repository. Vercel's runtime and bundle limits must be verified on the first deployment.
+The production root and health endpoint have returned HTTP 200; all three synthetic ML workflows passed live API training, artifact export and prediction. Full browser visual and load tests remain pending. Vercel deployment limits still apply.
 
 ## Dataset requirements
 
@@ -113,4 +115,15 @@ docs/                  Technical explanation and release checklist
 .github/workflows/     GitHub Actions continuous integration
 ```
 
-See [technical notes](docs/technical-guide.md) for ML assumptions, limitations and interview discussion.
+## Documentation
+
+| Guide | Contents |
+|---|---|
+| [Project documentation](docs/project-documentation.md) | Abstract, objectives, existing/proposed system, requirements, architecture, workflow diagrams, implementation, results, conclusion and future scope |
+| [User guide](docs/user-guide.md) | Separate train/test CSV workflow, samples, prediction, API examples and common errors |
+| [Technical guide](docs/technical-guide.md) | Preprocessing, model assessment, artifact persistence and limitations |
+| [Interview and viva guide](docs/interview-guide.md) | Project pitch, tools, algorithms, technical questions and resume summary |
+| [Engineering review](docs/engineering-review.md) | Original vs upgraded architecture, reliability and known limitations |
+| [Deployment and release checklist](docs/release-checklist.md) | Vercel, signing keys, verification and maintenance |
+
+The application has no Supabase dependency. Automatic evaluation against a separate labeled test CSV is a proposed enhancement; the current supervised metrics use the internal held-out partition.
