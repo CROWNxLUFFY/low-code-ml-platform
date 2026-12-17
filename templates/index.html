@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Train, evaluate and use machine learning models without writing code.">
+  <title>ML Studio | Low-Code ML Platform</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ML Studio<small>LOW-CODE ML PLATFORM</small></span></a>
+    <nav aria-label="Workspace">
+      <div class="nav-label">WORKSPACE</div>
+      <a href="#dataset" class="nav-link active"><span aria-hidden="true">▤</span> Dataset</a>
+      <a href="#configure" class="nav-link"><span aria-hidden="true">◉</span> Model training</a>
+      <a href="#evaluation" class="nav-link"><span aria-hidden="true">▥</span> Evaluation</a>
+      <a href="#prediction" class="nav-link"><span aria-hidden="true">↗</span> Predictions</a>
+      <div class="nav-label guide-label">RESOURCES</div>
+      <a href="#guide" class="nav-link"><span aria-hidden="true">◫</span> Getting started</a>
+    </nav>
+    <div class="sidebar-footer"><div class="status-dot"></div><div><strong>Private by design</strong><small>Files are not stored by the app.<br>Use synthetic or non-sensitive data.</small></div></div>
+  </aside>
+  <main id="top">
+    <header class="topbar"><div><span class="breadcrumb">Workspace</span><span class="crumb-sep">/</span><strong>Overview</strong></div><span class="backend-status" id="backend"><i></i> Connecting…</span></header>
+    <div class="workspace">
+      <section class="hero">
+        <div><div class="eyebrow">ML WORKSPACE</div><h1>Build better models.<br><span>Without writing code.</span></h1><p>Explore your dataset, compare algorithms, evaluate results and make predictions in a guided workflow.</p></div>
+        <div class="hero-figure" aria-hidden="true"><div class="figure-grid"></div><div class="figure-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="figure-float">Data <span>→</span> Model <span>→</span> Prediction</div></div>
+      </section>
+      <section class="panel" id="dataset">
+        <div class="section-head"><div><h2>Dataset</h2><p>Upload a CSV or explore one of the synthetic examples.</p></div><span id="dataset-state" class="tag">No dataset loaded</span></div>
+        <div class="upload-grid">
+          <label class="dropzone" id="dropzone"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose or drop a CSV file</strong><span>UTF-8 CSV · up to 1.8 MB · 10,000 rows</span><span class="button secondary">Browse files</span><input id="dataset-file" type="file" accept=".csv,text/csv" aria-label="Upload training CSV"></label>
+          <div class="examples"><h3>Try a sample dataset</h3><button class="sample" data-task="classification"><span class="sample-symbol">C</span><span><strong>Customer churn</strong><small>Classification · 240 rows</small></span><span aria-hidden="true">→</span></button><button class="sample" data-task="regression"><span class="sample-symbol green">R</span><span><strong>Property price</strong><small>Regression · 240 rows</small></span><span aria-hidden="true">→</span></button><button class="sample" data-task="clustering"><span class="sample-symbol purple">K</span><span><strong>Customer groups</strong><small>Clustering · 240 rows</small></span><span aria-hidden="true">→</span></button></div>
+        </div>
+        <div id="dataset-message" class="message" role="status" hidden></div>
+        <div id="profile" hidden>
+          <div class="section-head subhead"><div><h3 id="dataset-name">Dataset overview</h3><p>Review the quality and structure before selecting features.</p></div><button id="download-dataset" class="button secondary">Download CSV</button></div>
+          <div class="metrics" id="profile-kpis"></div>
+          <div class="table-head"><h3>Column profile</h3><span class="muted">Inferred types · blanks count as missing</span></div>
+          <div class="table-wrap" id="profile-table"></div>
+          <details class="preview"><summary>Preview first 12 rows</summary><div class="table-wrap" id="data-preview"></div></details>
+        </div>
+      </section>
+      <section class="panel" id="configure">
+        <div class="section-head"><div><h2>Model training</h2><p>Choose your learning task, features and evaluation setup.</p></div><span class="tag" id="training-state">Waiting for dataset</span></div>
+        <fieldset id="train-controls" disabled>
+          <legend class="sr-only">Training configuration</legend>
+          <div class="task-grid" role="group" aria-label="Machine learning task">
+            <label class="task-card"><input type="radio" name="task" value="classification" checked><span class="task-title">Classification</span><span>Predict a category or label</span></label>
+            <label class="task-card"><input type="radio" name="task" value="regression"><span class="task-title">Regression</span><span>Predict a numeric value</span></label>
+            <label class="task-card"><input type="radio" name="task" value="clustering"><span class="task-title">Clustering</span><span>Discover groups in your data</span></label>
+          </div>
+          <div class="form-grid">
+            <label id="target-wrap">Target column<select id="target" aria-label="Target column"></select></label>
+            <label id="model-wrap">Algorithm<select id="model" aria-label="Algorithm"></select></label>
+            <label id="split-wrap">Holdout test size<select id="split" aria-label="Test size"><option value="20">20% test / 80% train</option><option value="25">25% test / 75% train</option><option value="30">30% test / 70% train</option><option value="35">35% test / 65% train</option><option value="40">40% test / 60% train</option></select></label>
+            <label id="cluster-wrap" hidden>Number of clusters<select id="clusters" aria-label="Cluster count"></select></label>
+          </div>
+          <div class="feature-head"><div><h3>Input features</h3><p class="muted">Exclude identifiers and columns unavailable at prediction time.</p></div><button type="button" id="all-features" class="text-button">Select all</button></div>
+          <div id="features" class="feature-list"></div>
+          <div class="training-footer"><div id="method-note" class="method-note">Preprocessing is fitted within training folds; the test set is reserved for final evaluation.</div><button id="train" class="button primary">Train model <span aria-hidden="true">→</span></button></div>
+        </fieldset>
+        <div id="train-message" class="message" role="status" hidden></div>
+      </section>
+      <section class="panel" id="evaluation">
+        <div class="section-head"><div><h2>Evaluation</h2><p>Inspect performance and understand how your model behaves.</p></div><button id="download-report" class="button secondary" disabled>Export report</button></div>
+        <div id="empty-results" class="empty"><span aria-hidden="true">▥</span><strong>No training results yet</strong><p>Train a model to unlock metrics, comparisons and visualizations.</p></div>
+        <div id="results" hidden>
+          <div class="result-banner"><div><span class="eyebrow" id="winner-label">SELECTED MODEL</span><h3 id="winner"></h3><p id="run-meta"></p></div><button id="download-model" class="button primary" disabled>Download model ↓</button></div>
+          <div id="warnings"></div>
+          <div id="result-metrics" class="metrics"></div>
+          <div id="comparison" hidden><div class="table-head"><h3>Model comparison</h3><span class="muted" id="cv-note"></span></div><div class="table-wrap" id="compare-table"></div></div>
+          <div id="visualization"></div>
+          <div id="importance" hidden><h3>Top encoded feature importances</h3><p class="muted">Tree-based impurity importance, not a causal explanation.</p><div id="importance-bars"></div></div>
+        </div>
+      </section>
+      <section class="panel" id="prediction">
+        <div class="section-head"><div><h2>Predictions</h2><p>Apply an exported model to new rows. The original feature names must match.</p></div></div>
+        <div class="form-grid prediction-grid">
+          <label>Model file (.mlmodel)<input id="model-file" type="file" accept=".mlmodel"><small id="model-info">Only verified models created by this deployment are accepted.</small></label>
+          <label>New CSV dataset<input id="predict-file" type="file" accept=".csv,text/csv"><small>Extra columns are preserved; all required features must be present.</small></label>
+        </div>
+        <div class="prediction-actions"><button class="button secondary" id="use-training" disabled>Use training dataset</button><button class="button primary" id="predict" disabled>Generate predictions →</button></div>
+        <div id="predict-message" class="message" role="status" hidden></div>
+        <div id="predictions" hidden><div class="table-head"><h3 id="prediction-title">Predicted rows</h3><button id="download-predictions" class="button secondary">Download CSV ↓</button></div><div id="pred-table" class="table-wrap"></div></div>
+      </section>
+      <section class="panel guide" id="guide">
+        <h2>Getting started</h2>
+        <div class="guide-grid"><div><h3>Prepare your data</h3><p>Use a UTF-8 CSV with unique column names and meaningful features. Avoid private information, free-text columns and IDs. Blank feature values are imputed automatically; supervised targets must not be blank.</p></div><div><h3>Choose a task</h3><p>Classification predicts labels; regression predicts a numeric value; clustering groups similar rows without a target. Use automatic comparison for supervised tasks or select a single algorithm.</p></div><div><h3>Evaluate responsibly</h3><p>Random holdout results are estimates, not guarantees. Time-series or grouped datasets need specialized splits outside this demo. Cluster scores describe structure, not accuracy.</p></div><div><h3>Reuse your model</h3><p>Download the signed model and upload a CSV with the same feature columns. Models are deployment-specific and must be retrained after signing-key or library changes.</p></div></div>
+      </section>
+      <footer>ML Studio · Low-Code ML Platform <span>Developed by ANV Abhijit</span></footer>
+    </div>
+  </main>
+</body>
+</html>
