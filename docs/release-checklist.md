@@ -3,7 +3,7 @@
 ## Current deployment
 
 - Public URL: https://low-code-ml-platform.vercel.app/
-- Repository: https://github.com/CROWNxLUFFY/low-code-ml-platform
+- Repository: https://github.com/anvabhijit/low-code-ml-platform
 - Production branch: main
 - Hosting: Vercel Flask runtime with separate preview and production signing keys.
 - Database / Supabase: not configured or needed.
@@ -14,7 +14,7 @@
 Use Python 3.12 and create a virtual environment. Install requirements, start the Flask development server and run the tests:
 
 ```bash
-git clone https://github.com/CROWNxLUFFY/low-code-ml-platform.git
+git clone https://github.com/anvabhijit/low-code-ml-platform.git
 cd low-code-ml-platform
 python -m venv .venv
 # Activate the virtual environment appropriate for your operating system.
