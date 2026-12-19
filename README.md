@@ -34,7 +34,7 @@ The samples are deterministic synthetic educational datasets. Performance on the
 Use Python 3.12; the dependency versions were tested together on this version.
 
 ```bash
-git clone https://github.com/CROWNxLUFFY/low-code-ml-platform.git
+git clone https://github.com/anvabhijit/low-code-ml-platform.git
 cd low-code-ml-platform
 git checkout main
 python -m venv .venv
