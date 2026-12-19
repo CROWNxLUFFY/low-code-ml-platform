@@ -3,7 +3,7 @@
 **Project:** Low-Code ML Platform  
 **Developer:** ANV Abhijit | Computer Science (Data Science)  
 **Live application:** https://low-code-ml-platform.vercel.app/  
-**Source:** https://github.com/CROWNxLUFFY/low-code-ml-platform
+**Source:** https://github.com/anvabhijit/low-code-ml-platform
 
 ## 1. Abstract
 
